@@ -1,0 +1,7 @@
+// ERROR: tipo de fuente "xml" no está en la gramática
+// ERROR: operador "=>" no existe en la gramática
+tablero DashboardError {
+  fuente datos tipo xml ruta "datos/info.xml";
+  metrica resultado = suma(campo);
+  alerta si resultado => 5000 entonces "Superado";
+}

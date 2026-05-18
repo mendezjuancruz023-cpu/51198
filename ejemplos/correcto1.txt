@@ -1,0 +1,7 @@
+tablero Ventas {
+  fuente ventas tipo csv ruta "datos/ventas.csv";
+  metrica total = suma(importe);
+  grafico barrasMensuales { tipo = barras; usar = total; }
+  filtro region == "Cuyo";
+  alerta si total > 100000 entonces "Meta mensual superada";
+}

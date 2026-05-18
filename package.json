@@ -1,0 +1,15 @@
+{
+  "name": "tablero-antlr-project",
+  "version": "1.0.0",
+  "description": "Analizador léxico y sintáctico para el lenguaje Tablero",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "antlr4": "^4.13.2"
+  },
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,5 @@
+// ERROR: falta el ';' al final de la línea de fuente
+tablero VentasError {
+  fuente ventas tipo csv ruta "datos/ventas.csv"
+  metrica total = suma(importe);
+}

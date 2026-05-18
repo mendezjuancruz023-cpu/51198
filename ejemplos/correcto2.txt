@@ -1,0 +1,12 @@
+tablero AnalisisRRHH {
+  fuente empleados tipo json ruta "api/empleados.json";
+  fuente sueldos tipo csv ruta "datos/sueldos.csv";
+  metrica promSueldo = promedio(sueldos.monto);
+  metrica cantEmpleados = contar(empleados.id);
+  metrica sueldoMax = maximo(sueldos.monto);
+  grafico distribucion { tipo = torta; usar = promSueldo; }
+  grafico evolucion { tipo = lineas; usar = cantEmpleados; }
+  filtro empleados.activo == "verdadero";
+  alerta si promSueldo < 50000 entonces "Sueldo promedio por debajo del umbral";
+  alerta si cantEmpleados > 200 entonces "Capacidad maxima alcanzada";
+}
